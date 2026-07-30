@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="宠宝乐园">
+    <meta name="theme-color" content="#667eea">
+    <title>宠宝乐园</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- 顶部状态栏 -->
+        <header class="app-header">
+            <div class="header-left">
+                <span class="child-name" id="childName">小朋友</span>
+                <span class="header-badge">Lv.<span id="petLevel">1</span></span>
+            </div>
+            <div class="header-right">
+                <div class="points-display">
+                    <span class="points-icon">💎</span>
+                    <span class="points-value" id="pointsValue">0</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- 主内容区 -->
+        <main id="mainContent" class="main-content">
+            <!-- 页面会动态加载 -->
+        </main>
+
+        <!-- 底部导航 -->
+        <nav class="bottom-nav">
+            <div class="nav-item active" data-page="home">
+                <span class="nav-icon">🐾</span>
+                <span class="nav-label">宠物</span>
+            </div>
+            <div class="nav-item" data-page="tasks">
+                <span class="nav-icon">📋</span>
+                <span class="nav-label">任务</span>
+            </div>
+            <div class="nav-item" data-page="shop">
+                <span class="nav-icon">🏪</span>
+                <span class="nav-label">商店</span>
+            </div>
+            <div class="nav-item" data-page="collection">
+                <span class="nav-icon">📖</span>
+                <span class="nav-label">图鉴</span>
+            </div>
+            <div class="nav-item" data-page="settings">
+                <span class="nav-icon">⚙️</span>
+                <span class="nav-label">设置</span>
+            </div>
+        </nav>
+    </div>
+
+    <!-- 弹窗容器 -->
+    <div id="modalContainer"></div>
+
+    <!-- Toast提示 -->
+    <div id="toastContainer"></div>
+
+    <script src="app.js"></script>
+    <script>
+        // 注册 Service Worker 实现离线使用
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('./sw.js').catch(err => console.log('SW注册失败:', err));
+        }
+    </script>
+</body>
+</html>
